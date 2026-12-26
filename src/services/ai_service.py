@@ -10,7 +10,7 @@ class AiService:
         """
         Initialize the Hugging Face pipeline for text generation using GPT-2.
         """
-        self.generator = pipeline("text-generation", model="gpt2")
+        self.generator = pipeline("text-generation", model="openai-community/gpt2")
         set_seed(42)  # Set seed for reproducibility
 
     def generate_message(self, prompt: str) -> str:

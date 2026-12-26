@@ -15,10 +15,12 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
 
       - name: Install Poetry
         run: |
@@ -28,9 +30,10 @@ jobs:
         run: |
           poetry install
 
-      - name: Run Safety Security Audit
+      - name: Run pip-audit
         run: |
-          poetry run safety check
+          # tweepy requires oauthlib <4, so these have no installable fix yet
+          poetry run pip-audit --ignore-vuln PYSEC-2026-4114 --ignore-vuln CVE-2026-49272
           if [ $? -ne 0 ]; then
             echo "Security audit failed"
             exit 1
